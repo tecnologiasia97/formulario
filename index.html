@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Registro de Clientes</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0f1c;
+            --bg-secondary: #111827;
+            --bg-card: #1a2234;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-glow: rgba(59, 130, 246, 0.3);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #2d3a4f;
+            --error: #ef4444;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, var(--accent-glow) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 40px 24px;
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .header {
+                margin-bottom: 48px;
+            }
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.875rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+                margin-bottom: 12px;
+            }
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .header p {
+                font-size: 1rem;
+            }
+        }
+
+        .form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        @media (min-width: 768px) {
+            .form-card {
+                border-radius: 20px;
+                padding: 40px;
+            }
+        }
+
+        .section-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 0.75rem;
+                margin-bottom: 20px;
+            }
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 600px) {
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+                margin-bottom: 20px;
+            }
+        }
+
+        .form-row.single {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            transition: color 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .form-group label {
+                font-size: 0.875rem;
+                margin-bottom: 8px;
+            }
+        }
+
+        .form-group:focus-within label {
+            color: var(--accent);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+            transition: color 0.2s;
+            pointer-events: none;
+        }
+
+        @media (min-width: 768px) {
+            .input-wrapper svg {
+                left: 14px;
+            }
+        }
+
+        .form-group:focus-within .input-wrapper svg {
+            color: var(--accent);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 14px 14px 42px;
+            font-family: inherit;
+            font-size: 16px; /* Previene zoom en iOS */
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        @media (min-width: 768px) {
+            input, select, textarea {
+                padding: 14px 16px 14px 46px;
+                border-radius: 12px;
+            }
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 40px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+            padding-left: 14px;
+        }
+
+        @media (min-width: 768px) {
+            textarea {
+                padding-left: 16px;
+            }
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 24px 0;
+        }
+
+        @media (min-width: 768px) {
+            .section-divider {
+                margin: 32px 0;
+            }
+        }
+
+        .location-section {
+            margin-top: 8px;
+        }
+
+        .location-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 20px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--accent);
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px dashed var(--accent);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 16px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .location-btn:hover, .location-btn:active {
+            background: rgba(59, 130, 246, 0.15);
+            border-style: solid;
+        }
+
+        .location-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .location-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .location-btn.loading svg {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .location-status {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .location-status.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .location-status.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .location-status.info {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .location-status svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .coords-display {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 14px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .coord-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .coord-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .coord-value {
+            font-family: 'DM Sans', monospace;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .submit-section {
+            margin-top: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .submit-section {
+                flex-direction: row;
+                gap: 16px;
+                margin-top: 40px;
+            }
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px 24px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (min-width: 768px) {
+            .btn {
+                border-radius: 12px;
+            }
+        }
+
+        .btn-primary {
+            color: white;
+            background: linear-gradient(135deg, var(--accent) 0%, #6366f1 100%);
+            border: none;
+            box-shadow: 0 4px 15px var(--accent-glow);
+            order: -1;
+        }
+
+        @media (min-width: 600px) {
+            .btn-primary {
+                order: 0;
+            }
+        }
+
+        .btn-primary:hover, .btn-primary:active {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover, .btn-secondary:active {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .required {
+            color: var(--error);
+        }
+
+        .rut-format {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .auto-filled {
+            background: rgba(16, 185, 129, 0.05) !important;
+            border-color: rgba(16, 185, 129, 0.3) !important;
+        }
+
+        .auto-filled-indicator {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.65rem;
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* Fix para select en iOS */
+        @supports (-webkit-touch-callout: none) {
+            select {
+                background-color: var(--bg-secondary);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1>Registro de Clientes</h1>
+            <p>Complete los datos del cliente para su registro</p>
+        </header>
+
+        <form class="form-card" id="clientForm">
+            <!-- Datos Personales -->
+            <div class="section-title">Datos Personales</div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombres">Nombres <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input type="text" id="nombres" name="nombres" placeholder="Ej: Juan Carlos" required autocomplete="given-name">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="apellidos">Apellidos <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input type="text" id="apellidos" name="apellidos" placeholder="Ej: Pérez González" required autocomplete="family-name">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="rut">RUT <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/>
+                            <line x1="7" y1="8" x2="17" y2="8"/>
+                            <line x1="7" y1="12" x2="13" y2="12"/>
+                        </svg>
+                        <input type="text" id="rut" name="rut" placeholder="12.345.678-9" required maxlength="12" inputmode="text">
+                    </div>
+                    <p class="rut-format">Formato: 12.345.678-9</p>
+                </div>
+                <div class="form-group">
+                    <label for="fechaNacimiento">Fecha de Nacimiento</label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <input type="date" id="fechaNacimiento" name="fechaNacimiento">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Datos de Contacto -->
+            <div class="section-title">Datos de Contacto</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Correo Electrónico <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required autocomplete="email" inputmode="email">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        <input type="tel" id="telefono" name="telefono" placeholder="+56 9 1234 5678" required autocomplete="tel" inputmode="tel">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Ubicación -->
+            <div class="section-title">Ubicación</div>
+
+            <div class="location-section">
+                <button type="button" class="location-btn" id="getLocationBtn" onclick="obtenerUbicacion()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="locationIcon">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <line x1="12" y1="2" x2="12" y2="5"/>
+                        <line x1="12" y1="19" x2="12" y2="22"/>
+                        <line x1="2" y1="12" x2="5" y2="12"/>
+                        <line x1="19" y1="12" x2="22" y2="12"/>
+                    </svg>
+                    <span id="locationBtnText">Obtener ubicación actual</span>
+                </button>
+
+                <div class="location-status success hidden" id="locationSuccess">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Ubicación obtenida. Los campos se han completado automáticamente. Puedes editarlos si es necesario.</span>
+                </div>
+
+                <div class="location-status error hidden" id="locationError">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="15" y1="9" x2="9" y2="15"/>
+                        <line x1="9" y1="9" x2="15" y2="15"/>
+                    </svg>
+                    <span id="locationErrorText">Error al obtener ubicación</span>
+                </div>
+
+                <div class="location-status info hidden" id="locationInfo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    <span id="locationInfoText"></span>
+                </div>
+
+                <div class="coords-display hidden" id="coordsDisplay">
+                    <div class="coord-item">
+                        <span class="coord-label">Latitud</span>
+                        <span class="coord-value" id="latValue">-</span>
+                    </div>
+                    <div class="coord-item">
+                        <span class="coord-label">Longitud</span>
+                        <span class="coord-value" id="lngValue">-</span>
+                    </div>
+                </div>
+
+                <input type="hidden" id="latitud" name="latitud">
+                <input type="hidden" id="longitud" name="longitud">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="region">Región</label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <select id="region" name="region">
+                            <option value="">Seleccione una región</option>
+                            <option value="Arica y Parinacota">XV - Arica y Parinacota</option>
+                            <option value="Tarapacá">I - Tarapacá</option>
+                            <option value="Antofagasta">II - Antofagasta</option>
+                            <option value="Atacama">III - Atacama</option>
+                            <option value="Coquimbo">IV - Coquimbo</option>
+                            <option value="Valparaíso">V - Valparaíso</option>
+                            <option value="Metropolitana">RM - Metropolitana</option>
+                            <option value="O'Higgins">VI - O'Higgins</option>
+                            <option value="Maule">VII - Maule</option>
+                            <option value="Ñuble">XVI - Ñuble</option>
+                            <option value="Biobío">VIII - Biobío</option>
+                            <option value="La Araucanía">IX - La Araucanía</option>
+                            <option value="Los Ríos">XIV - Los Ríos</option>
+                            <option value="Los Lagos">X - Los Lagos</option>
+                            <option value="Aysén">XI - Aysén</option>
+                            <option value="Magallanes">XII - Magallanes</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="comuna">Comuna</label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        <input type="text" id="comuna" name="comuna" placeholder="Ej: Santiago Centro">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row single">
+                <div class="form-group">
+                    <label for="direccion">Dirección</label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <input type="text" id="direccion" name="direccion" placeholder="Ej: Av. Principal 123, Depto 45">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Observaciones -->
+            <div class="section-title">Información Adicional</div>
+
+            <div class="form-row single">
+                <div class="form-group">
+                    <label for="observaciones">Observaciones</label>
+                    <textarea id="observaciones" name="observaciones" placeholder="Notas adicionales sobre el cliente..."></textarea>
+                </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="submit-section">
+                <button type="button" class="btn btn-secondary" onclick="limpiarFormulario()">Limpiar</button>
+                <button type="submit" class="btn btn-primary">Registrar Cliente</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Mapeo de regiones para geocodificación
+        const regionesChile = {
+            'Arica y Parinacota': ['Arica', 'Parinacota'],
+            'Tarapacá': ['Tarapacá', 'Iquique'],
+            'Antofagasta': ['Antofagasta'],
+            'Atacama': ['Atacama', 'Copiapó'],
+            'Coquimbo': ['Coquimbo', 'La Serena'],
+            'Valparaíso': ['Valparaíso', 'Viña del Mar'],
+            'Metropolitana': ['Santiago', 'Metropolitana', 'Region Metropolitana'],
+            "O'Higgins": ["O'Higgins", 'Rancagua', 'Libertador'],
+            'Maule': ['Maule', 'Talca'],
+            'Ñuble': ['Ñuble', 'Chillán'],
+            'Biobío': ['Biobío', 'Bio-Bio', 'Concepción'],
+            'La Araucanía': ['Araucanía', 'Temuco'],
+            'Los Ríos': ['Los Ríos', 'Valdivia'],
+            'Los Lagos': ['Los Lagos', 'Puerto Montt'],
+            'Aysén': ['Aysén', 'Aysen', 'Coyhaique'],
+            'Magallanes': ['Magallanes', 'Punta Arenas']
+        };
+
+        // Formateo automático del RUT
+        document.getElementById('rut').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/[^0-9kK]/g, '');
+            
+            if (value.length > 1) {
+                let body = value.slice(0, -1);
+                let dv = value.slice(-1);
+                
+                body = body.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                
+                value = body + '-' + dv.toUpperCase();
+            }
+            
+            e.target.value = value;
+        });
+
+        // Obtener ubicación actual
+        function obtenerUbicacion() {
+            const btn = document.getElementById('getLocationBtn');
+            const btnText = document.getElementById('locationBtnText');
+            const locationIcon = document.getElementById('locationIcon');
+            const successMsg = document.getElementById('locationSuccess');
+            const errorMsg = document.getElementById('locationError');
+            const infoMsg = document.getElementById('locationInfo');
+            const errorText = document.getElementById('locationErrorText');
+            const infoText = document.getElementById('locationInfoText');
+            const coordsDisplay = document.getElementById('coordsDisplay');
+
+            // Ocultar mensajes previos
+            successMsg.classList.add('hidden');
+            errorMsg.classList.add('hidden');
+            infoMsg.classList.add('hidden');
+            coordsDisplay.classList.add('hidden');
+
+            // Verificar si estamos en un contexto seguro (HTTPS o localhost)
+            const isSecureContext = window.isSecureContext;
+            const protocol = window.location.protocol;
+            
+            if (!isSecureContext) {
+                errorText.innerHTML = `<strong>Contexto no seguro detectado.</strong><br><br>
+                    La geolocalización requiere HTTPS o localhost.<br>
+                    Protocolo actual: ${protocol}<br><br>
+                    <strong>Soluciones:</strong><br>
+                    1. Sube el archivo a un servidor con HTTPS<br>
+                    2. Usa un servicio como GitHub Pages o Netlify (gratis)<br>
+                    3. Accede desde localhost en tu computadora`;
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            // Verificar soporte de geolocalización
+            if (!navigator.geolocation) {
+                errorText.textContent = 'La geolocalización no está soportada en este navegador';
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            // Verificar permisos antes de solicitar ubicación
+            if (navigator.permissions) {
+                navigator.permissions.query({ name: 'geolocation' }).then(function(result) {
+                    console.log('Estado del permiso de geolocalización:', result.state);
+                    if (result.state === 'denied') {
+                        errorText.innerHTML = `<strong>Permiso de ubicación bloqueado.</strong><br><br>
+                            Para habilitarlo en Android:<br>
+                            1. Ve a Configuración del teléfono<br>
+                            2. Aplicaciones → Tu navegador<br>
+                            3. Permisos → Ubicación → Permitir`;
+                        errorMsg.classList.remove('hidden');
+                        return;
+                    }
+                    solicitarUbicacion();
+                }).catch(function() {
+                    // Si falla la verificación de permisos, intentar de todos modos
+                    solicitarUbicacion();
+                });
+            } else {
+                solicitarUbicacion();
+            }
+
+            function solicitarUbicacion() {
+                // Cambiar estado del botón a cargando
+                btn.disabled = true;
+                btn.classList.add('loading');
+                btnText.textContent = 'Obteniendo ubicación...';
+
+                // Cambiar ícono a spinner
+                locationIcon.innerHTML = `
+                    <circle cx="12" cy="12" r="10" stroke-dasharray="50" stroke-dashoffset="10" stroke-linecap="round"/>
+                `;
+
+                navigator.geolocation.getCurrentPosition(
+                // Éxito
+                async function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+
+                    // Guardar coordenadas
+                    document.getElementById('latitud').value = lat;
+                    document.getElementById('longitud').value = lng;
+                    document.getElementById('latValue').textContent = lat.toFixed(6);
+                    document.getElementById('lngValue').textContent = lng.toFixed(6);
+
+                    // Mostrar coordenadas
+                    coordsDisplay.classList.remove('hidden');
+
+                    // Actualizar texto del botón
+                    btnText.textContent = 'Buscando dirección...';
+
+                    // Obtener dirección mediante geocodificación inversa
+                    try {
+                        const direccionData = await obtenerDireccion(lat, lng);
+                        
+                        if (direccionData) {
+                            rellenarCamposUbicacion(direccionData);
+                            successMsg.classList.remove('hidden');
+                        } else {
+                            infoText.textContent = 'Ubicación obtenida pero no se pudo determinar la dirección exacta. Por favor completa los campos manualmente.';
+                            infoMsg.classList.remove('hidden');
+                        }
+                    } catch (error) {
+                        console.error('Error en geocodificación:', error);
+                        infoText.textContent = 'Ubicación obtenida pero hubo un error al buscar la dirección. Por favor completa los campos manualmente.';
+                        infoMsg.classList.remove('hidden');
+                    }
+
+                    restaurarBotonUbicacion();
+                },
+                // Error
+                function(error) {
+                    let mensaje = 'Error al obtener ubicación';
+                    
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            mensaje = `<strong>Permiso denegado.</strong><br><br>
+                                En Android Chrome:<br>
+                                1. Toca el ícono de candado/info junto a la URL<br>
+                                2. Toca "Permisos" o "Configuración del sitio"<br>
+                                3. Activa "Ubicación"<br>
+                                4. Recarga la página e intenta de nuevo<br><br>
+                                También verifica que el GPS esté encendido en tu teléfono.`;
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            mensaje = 'Información de ubicación no disponible. Asegúrate de tener el GPS activado y estar en un lugar con buena señal.';
+                            break;
+                        case error.TIMEOUT:
+                            mensaje = 'Tiempo de espera agotado. Intenta nuevamente en un lugar con mejor señal GPS.';
+                            break;
+                        default:
+                            mensaje = `Error desconocido (código: ${error.code}). Mensaje: ${error.message || 'Sin detalles'}`;
+                    }
+
+                    errorText.innerHTML = mensaje;
+                    errorMsg.classList.remove('hidden');
+                    restaurarBotonUbicacion();
+                },
+                // Opciones optimizadas para móvil
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+            );
+            } // Cierre de solicitarUbicacion
+        }
+
+        // Obtener dirección usando Nominatim (OpenStreetMap) - gratuito y sin API key
+        async function obtenerDireccion(lat, lng) {
+            try {
+                const response = await fetch(
+                    `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&addressdetails=1&accept-language=es`,
+                    {
+                        headers: {
+                            'User-Agent': 'FormularioClientes/1.0'
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error('Error en la respuesta del servidor');
+                }
+
+                const data = await response.json();
+                
+                if (data && data.address) {
+                    return {
+                        direccion: formatearDireccion(data),
+                        comuna: data.address.city || data.address.town || data.address.village || data.address.municipality || data.address.county || '',
+                        region: data.address.state || data.address.region || ''
+                    };
+                }
+                
+                return null;
+            } catch (error) {
+                console.error('Error en geocodificación inversa:', error);
+                return null;
+            }
+        }
+
+        // Formatear la dirección desde los datos de Nominatim
+        function formatearDireccion(data) {
+            const address = data.address;
+            const partes = [];
+
+            // Calle y número
+            if (address.road) {
+                let calle = address.road;
+                if (address.house_number) {
+                    calle += ' ' + address.house_number;
+                }
+                partes.push(calle);
+            }
+
+            // Barrio/sector
+            if (address.neighbourhood || address.suburb) {
+                partes.push(address.neighbourhood || address.suburb);
+            }
+
+            return partes.join(', ') || data.display_name?.split(',').slice(0, 2).join(',') || '';
+        }
+
+        // Rellenar campos de ubicación
+        function rellenarCamposUbicacion(data) {
+            const regionSelect = document.getElementById('region');
+            const comunaInput = document.getElementById('comuna');
+            const direccionInput = document.getElementById('direccion');
+
+            // Rellenar dirección
+            if (data.direccion) {
+                direccionInput.value = data.direccion;
+                direccionInput.classList.add('auto-filled');
+            }
+
+            // Rellenar comuna
+            if (data.comuna) {
+                comunaInput.value = data.comuna;
+                comunaInput.classList.add('auto-filled');
+            }
+
+            // Intentar detectar la región
+            if (data.region) {
+                const regionEncontrada = detectarRegion(data.region);
+                if (regionEncontrada) {
+                    regionSelect.value = regionEncontrada;
+                    regionSelect.classList.add('auto-filled');
+                }
+            }
+
+            // Remover clase auto-filled cuando el usuario edite
+            [direccionInput, comunaInput, regionSelect].forEach(el => {
+                el.addEventListener('input', function() {
+                    this.classList.remove('auto-filled');
+                }, { once: true });
+                el.addEventListener('change', function() {
+                    this.classList.remove('auto-filled');
+                }, { once: true });
+            });
+        }
+
+        // Detectar región chilena desde el string de geocodificación
+        function detectarRegion(regionStr) {
+            const regionNormalizada = regionStr.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            
+            for (const [region, keywords] of Object.entries(regionesChile)) {
+                for (const keyword of keywords) {
+                    const keywordNormalizado = keyword.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                    if (regionNormalizada.includes(keywordNormalizado)) {
+                        return region;
+                    }
+                }
+            }
+            
+            return null;
+        }
+
+        function restaurarBotonUbicacion() {
+            const btn = document.getElementById('getLocationBtn');
+            const btnText = document.getElementById('locationBtnText');
+            const locationIcon = document.getElementById('locationIcon');
+
+            btn.disabled = false;
+            btn.classList.remove('loading');
+            btnText.textContent = 'Obtener ubicación actual';
+            
+            locationIcon.innerHTML = `
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="3"/>
+                <line x1="12" y1="2" x2="12" y2="5"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="5" y2="12"/>
+                <line x1="19" y1="12" x2="22" y2="12"/>
+            `;
+        }
+
+        // Limpiar formulario
+        function limpiarFormulario() {
+            document.getElementById('clientForm').reset();
+            document.getElementById('locationSuccess').classList.add('hidden');
+            document.getElementById('locationError').classList.add('hidden');
+            document.getElementById('locationInfo').classList.add('hidden');
+            document.getElementById('coordsDisplay').classList.add('hidden');
+            document.getElementById('latitud').value = '';
+            document.getElementById('longitud').value = '';
+            
+            // Remover indicadores de auto-filled
+            document.querySelectorAll('.auto-filled').forEach(el => {
+                el.classList.remove('auto-filled');
+            });
+        }
+
+        // Enviar formulario
+        document.getElementById('clientForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const datos = Object.fromEntries(formData.entries());
+
+            // Agregar fecha y hora del registro
+            datos.fechaRegistro = new Date().toISOString();
+
+            console.log('Datos del cliente:', datos);
+
+            // =====================================================
+            // CONFIGURACIÓN N8N - CAMBIA ESTA URL SI ES NECESARIO
+            // =====================================================
+            const N8N_WEBHOOK_URL = 'https://n8n.iavnet.org/webhook/55886e1c-c26b-49c9-98a4-5397078add96';
+            // =====================================================
+
+            // Cambiar botón a estado de carga
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const textoOriginal = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enviando...';
+
+            try {
+                const response = await fetch(N8N_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(datos)
+                });
+
+                if (response.ok) {
+                    alert('✅ ¡Cliente registrado exitosamente!');
+                    limpiarFormulario();
+                } else {
+                    throw new Error(`Error del servidor: ${response.status}`);
+                }
+            } catch (error) {
+                console.error('Error al enviar:', error);
+                alert('❌ Error al enviar los datos.\n\nVerifica:\n1. Que la URL del webhook sea correcta\n2. Que el workflow de n8n esté activo\n3. Tu conexión a internet\n\nError: ' + error.message);
+            } finally {
+                // Restaurar botón
+                submitBtn.disabled = false;
+                submitBtn.textContent = textoOriginal;
+            }
+        });
+
+        // Prevenir zoom en inputs en iOS
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('focus', function() {
+                if (window.innerWidth < 768) {
+                    document.querySelector('meta[name="viewport"]').setAttribute(
+                        'content', 
+                        'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'
+                    );
+                }
+            });
+        });
+    </script>
+</body>
+</html>
